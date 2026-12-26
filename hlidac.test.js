@@ -1,0 +1,12 @@
+const assert=require("node:assert/strict");
+const {tests:{circleAroundSentence,sizeCandidate}}=require("./hlidac.js");
+const ellipse=Array.from({length:61},(_,i)=>({x:150+75*Math.cos(i*2*Math.PI/60),y:120+38*Math.sin(i*2*Math.PI/60)}));
+const words=[{x:110,y:120},{x:130,y:120},{x:150,y:120},{x:170,y:120},{x:190,y:120}];
+assert.equal(circleAroundSentence(ellipse,words),true);
+assert.equal(circleAroundSentence(ellipse.slice(0,20),words),false);
+assert.equal(circleAroundSentence(Array.from({length:30},(_,i)=>({x:i*4,y:120})),words),false);
+assert.equal(circleAroundSentence(ellipse,[...words,{x:400,y:400},{x:410,y:400}]),false);
+assert.equal(sizeCandidate({width:400,height:800,scale:1},{width:400,height:500,scale:1}),true);
+assert.equal(sizeCandidate({width:400,height:800,scale:1},{width:400,height:500,scale:1.6}),false);
+assert.equal(sizeCandidate({width:400,height:800,scale:1},{width:800,height:400,scale:1}),false);
+console.log("Testy hlídače prošly.");
